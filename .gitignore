@@ -47,3 +47,6 @@ gerber/
 build/
 modules/
 zephyr/
+
+# Misc
+.cache
