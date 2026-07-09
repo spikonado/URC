@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: URC brushed DC motor channel (DRV8256P + quadrature encoder)
+
+compatible: "urc,motor"
+
+properties:
+  pwms:
+    type: phandle-array
+    required: true
+    description: |
+      Two PWM channels for DRV8256P IN1 and IN2 (sign-magnitude drive).
+
+  enc-gpios:
+    type: phandle-array
+    required: true
+    description: |
+      Quadrature encoder channels A then B.

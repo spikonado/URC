@@ -1,0 +1,121 @@
+/*
+ * URC STM32G431 pinmux for 4x DRV8256P + quadrature encoders.
+ *
+ * Motor 1 (U12): IN1=PA10 (TIM1_CH3), IN2=PA11 (TIM1_CH4), enc PA8/PA9
+ * Motor 2 (U13): IN3=PA2  (TIM2_CH3), IN4=PA3  (TIM2_CH4), enc PA0/PA1
+ * Motor 3 (U14): IN5=PB7  (TIM4_CH2), IN6=PB8  (TIM4_CH3), enc PB4/PB5
+ * Motor 4 (U15): IN7=PA15 (TIM2_CH1), IN8=PB0  (TIM3_CH3), enc PB6/PA12
+ * nSLEEP (all):  PF1
+ */
+
+#include <zephyr/dt-bindings/pwm/pwm.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	chosen {
+		/delete-property/ zephyr,console;
+		/delete-property/ zephyr,shell-uart;
+	};
+
+	/* Nucleo LED / PWM-LED claim PB8 (motor 3 IN6) */
+	/delete-node/ leds;
+	/delete-node/ pwmleds;
+
+	aliases {
+		/delete-property/ led0;
+		/delete-property/ pwm-led0;
+	};
+
+	urc {
+		nsleep: nsleep {
+			compatible = "urc,nsleep";
+			gpios = <&gpiof 1 GPIO_ACTIVE_HIGH>;
+		};
+
+		motor1: motor1 {
+			compatible = "urc,motor";
+			pwms = <&pwm1 3 PWM_NSEC(40000) PWM_POLARITY_NORMAL>,
+			       <&pwm1 4 PWM_NSEC(40000) PWM_POLARITY_NORMAL>;
+			enc-gpios = <&gpioa 8 0>,
+				    <&gpioa 9 0>;
+		};
+
+		motor2: motor2 {
+			compatible = "urc,motor";
+			pwms = <&pwm2 3 PWM_NSEC(40000) PWM_POLARITY_NORMAL>,
+			       <&pwm2 4 PWM_NSEC(40000) PWM_POLARITY_NORMAL>;
+			enc-gpios = <&gpioa 0 0>,
+				    <&gpioa 1 0>;
+		};
+
+		motor3: motor3 {
+			compatible = "urc,motor";
+			pwms = <&pwm4 2 PWM_NSEC(40000) PWM_POLARITY_NORMAL>,
+			       <&pwm4 3 PWM_NSEC(40000) PWM_POLARITY_NORMAL>;
+			enc-gpios = <&gpiob 4 0>,
+				    <&gpiob 5 0>;
+		};
+
+		motor4: motor4 {
+			compatible = "urc,motor";
+			pwms = <&pwm2 1 PWM_NSEC(40000) PWM_POLARITY_NORMAL>,
+			       <&pwm3 3 PWM_NSEC(40000) PWM_POLARITY_NORMAL>;
+			enc-gpios = <&gpiob 6 0>,
+				    <&gpioa 12 0>;
+		};
+	};
+};
+
+/* Free PA2/PA3 for motor 2 PWM */
+&lpuart1 {
+	status = "disabled";
+};
+
+/* Free PA8/PA9 for motor 1 encoder */
+&i2c2 {
+	status = "disabled";
+};
+
+&timers1 {
+	st,prescaler = <0>;
+	status = "okay";
+
+	pwm1: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim1_ch3_pa10 &tim1_ch4_pa11>;
+		pinctrl-names = "default";
+	};
+};
+
+&timers2 {
+	st,prescaler = <0>;
+	status = "okay";
+
+	pwm2: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim2_ch1_pa15 &tim2_ch3_pa2 &tim2_ch4_pa3>;
+		pinctrl-names = "default";
+	};
+};
+
+&timers3 {
+	st,prescaler = <0>;
+	status = "okay";
+
+	pwm3: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim3_ch3_pb0>;
+		pinctrl-names = "default";
+	};
+};
+
+&timers4 {
+	st,prescaler = <0>;
+	status = "okay";
+
+	pwm4: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim4_ch2_pb7 &tim4_ch3_pb8>;
+		pinctrl-names = "default";
+	};
+};
