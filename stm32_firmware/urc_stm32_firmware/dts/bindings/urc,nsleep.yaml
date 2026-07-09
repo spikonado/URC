@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: Shared nSLEEP GPIO for the URC DRV8256P motor drivers
+
+compatible: "urc,nsleep"
+
+properties:
+  gpios:
+    type: phandle-array
+    required: true
+    description: Active-high nSLEEP pin shared by all four drivers
