@@ -2,7 +2,7 @@
 
 description: URC brushed DC motor channel (DRV8256P + quadrature encoder)
 
-compatible: "urc,motor"
+compatible: "spikonado,motor"
 
 properties:
   pwms:
