@@ -2,7 +2,7 @@
 
 description: Shared nSLEEP GPIO for the URC DRV8256P motor drivers
 
-compatible: "urc,nsleep"
+compatible: "spikonado,nsleep"
 
 properties:
   gpios:

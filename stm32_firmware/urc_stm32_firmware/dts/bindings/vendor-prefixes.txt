@@ -2,4 +2,4 @@
 #
 # Application-local vendor prefixes for URC firmware bindings.
 
-urc	Universal Robot Controller
+spikonado	Spikonado

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# No UART is routed out on the URC STM32, so no console/serial here.
+# The inter-MCU SPI bridge is enabled by the application, not the board.
+
+CONFIG_GPIO=y
+CONFIG_ARM_MPU=y
+CONFIG_HW_STACK_PROTECTION=y
