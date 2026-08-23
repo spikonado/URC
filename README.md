@@ -5,7 +5,7 @@
 ## Graphics
 
 ![Render](./assets/URC.png)
-<img width="3532" height="2763" alt="IRL Image" src="https://github-production-user-asset-6210df.s3.amazonaws.com/134804732/636682577-937a72b1-59ae-4600-bb6c-9124471e6025.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20260816%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260816T164039Z&X-Amz-Expires=300&X-Amz-Signature=8bc0b2d1d86ba7695cd96c66a369e86b4dd22cfc04bb0dd665198e646079c255&X-Amz-SignedHeaders=host&response-content-type=image%2Fjpeg" />
+![IRL Image](./assets/urc-irl.jpg)
 
 [Demo Video](https://youtu.be/WncSWGUZJ0k)
 
